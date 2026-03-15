@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../config/app_config.dart';
-import '../config/app_theme.dart';
+
 import '../configs/api_configs.dart';
 import '../provider/news_provider.dart';
-import '../providers/news_provider.dart';
 import '../theme/app_theme.dart';
 
 class CountrySelector extends StatelessWidget {
