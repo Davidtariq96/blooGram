@@ -8,11 +8,13 @@ import '../services/news_api_service.dart';
 enum NewsStatus { initial, loading, success, error }
 
 class NewsProvider extends ChangeNotifier {
-  final NewsService _newsService =NewsService();
-  final NewsRepository repository = NewsRepository(NewsService());
-
-
-
+  final NewsService _newsService ;
+  final NewsRepository repository;
+  NewsProvider({
+    NewsRepository? repository,
+    NewsService? newsService,
+  })  : repository = repository ?? NewsRepository(NewsService()),
+        _newsService = newsService ?? NewsService();
 
   NewsStatus _status = NewsStatus.initial;
   List<Article> _articles = [];
@@ -69,7 +71,7 @@ class NewsProvider extends ChangeNotifier {
 
       if (newArticles.isNotEmpty) {
         page++;
-        articles.addAll(newArticles);
+        _articles.addAll(newArticles);
       }
     } catch (e) {
       // Don't increment page on failure so the user can retry the same page
