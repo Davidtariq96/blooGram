@@ -23,7 +23,7 @@ class NewsProvider extends ChangeNotifier {
   int page = 1;
   bool isFetchingMore = false;
   bool hasMore = true;
-  final int pageSize = 20;
+  int pageSize = 20;
 
   /// Getters
 
@@ -49,25 +49,26 @@ class NewsProvider extends ChangeNotifier {
       final articles = await repository.getHeadlines(
         country: _selectedCountry, page: page, pageSize: pageSize,
       );
+      print(articles.length);
       _setSuccess(articles);
     } catch (e) {
-      print("$e mya error hrer");
       _setError(e.toString());
     }
   }
 
   Future<void> fetchMore() async {
+    print("CHECKING THIS METHOD");
     if (!hasMore || isFetchingMore) return;
 
     isFetchingMore = true;
     page++;
+    pageSize++;
     notifyListeners();
 
     try {
       print("FETCH MORE");
       final newArticles = await repository.getHeadlines(country: _selectedCountry, page: page+1, pageSize: pageSize);
       if (newArticles.length < pageSize) {
-        print("MPAMKMAKMA");
         // Fewer results than requested means we've hit the end
         hasMore = false;
       }
@@ -93,7 +94,7 @@ class NewsProvider extends ChangeNotifier {
     await fetchHeadlines();
   }
 
-  // ── Private helpers
+  // Private helpers
 
   void _setLoading() {
     _status = NewsStatus.loading;

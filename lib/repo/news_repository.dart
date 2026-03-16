@@ -12,9 +12,10 @@ class NewsRepository {
       {required String country, required int page, required int pageSize}) async {
     final cacheKey = "$country-$page";
 
-    if (_cache.containsKey(cacheKey)) {
-      return _cache[cacheKey]!;
-    }
+    // if (_cache.containsKey(cacheKey)) {
+    //
+    //   return _cache[cacheKey]!;
+    // }
 
     final articles =
     await apiService.fetchTopHeadlines(country: country, page: page,pageSize: pageSize);

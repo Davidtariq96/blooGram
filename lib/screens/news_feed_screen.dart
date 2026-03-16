@@ -31,6 +31,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     _scrollController.addListener(() {
       if( _scrollController.position.pixels ==
           _scrollController.position.maxScrollExtent) {
+        print("END OF SCROLL");
         WidgetsBinding.instance.addPostFrameCallback((_) {
           context.read<NewsProvider>().fetchMore();
         });
@@ -76,7 +77,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
         children: [
           const CountrySelector(),
           const Divider(height: 1),
-          Expanded(child: _NewsFeedBody(onRefresh: _onRefresh)),
+          Expanded(child: _NewsFeedBody(onRefresh: _onRefresh, controller: _scrollController,)),
         ],
       ),
     );
@@ -90,8 +91,11 @@ class _RefreshButton extends StatelessWidget {
 
     return IconButton(
       onPressed: isLoading
-          ? null
-          : () => context.read<NewsProvider>().fetchHeadlines(isRefresh: true),
+          ? (){
+        print("IM LOADING");
+      } : () {
+        print("FECTHING CURENT");
+        context.read<NewsProvider>().fetchHeadlines(isRefresh: true);},
       icon: isLoading
           ? const SizedBox(
         width: 20,
@@ -109,8 +113,9 @@ class _RefreshButton extends StatelessWidget {
 
 class _NewsFeedBody extends StatelessWidget {
   final Future<void> Function() onRefresh;
+  final ScrollController controller;
 
-  const _NewsFeedBody({required this.onRefresh});
+  const _NewsFeedBody({required this.onRefresh, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +134,7 @@ class _NewsFeedBody extends StatelessWidget {
         color: AppTheme.accentColor,
         backgroundColor: AppTheme.surfaceColor,
         child: ListView.builder(
+          controller: controller,
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.only(top: 8, bottom: 24),
           itemCount: provider.articles.length,

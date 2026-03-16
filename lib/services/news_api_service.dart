@@ -43,13 +43,14 @@ class NewsService {
     int pageSize = AppConfig.articlesPerPage,
   }) async {
     final apiKey = AppConfig.apiKey;
+    print("object oriented");
 
     if (apiKey.isEmpty) {
       throw const NewsApiException(
         'API key is not configured. Please add your NewsAPI key to the .env file.',
       );
     }
-
+    print("$country here agaihsjhsj $page ------$pageSize");
     final uri = Uri.parse(
       '${AppConfig.baseUrl}${AppConfig.topHeadlinesEndpoint}',
     ).replace(queryParameters: {
@@ -60,7 +61,6 @@ class NewsService {
     });
     try {
       final response = await _client.get(uri).timeout(AppConfig.requestTimeout);
-
 
       return _handleResponse(response);
     } on SocketException {
@@ -85,8 +85,9 @@ class NewsService {
   List<Article> _handleResponse(http.Response response) {
     switch (response.statusCode) {
       case 200:
-        print("WAS SUCCESSFUL");
+
         final json = jsonDecode(response.body);
+        print("${response.body}WAS SUCCESSFULkbhbhjbhjb");
         final List articles = json['articles'];
 
         return articles.map((e) => Article.fromJson(e)).toList();
