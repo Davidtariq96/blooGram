@@ -2,8 +2,6 @@
 
 A Flutter news reader app that fetches and displays top headlines from [NewsAPI](https://newsapi.org), featuring a clean dark UI, country filtering, pull-to-refresh, and a full article detail view.
 
-
-
 ## Setup Instructions
 
 ### Prerequisites

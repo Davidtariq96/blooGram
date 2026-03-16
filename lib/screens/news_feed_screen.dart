@@ -31,7 +31,6 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
     _scrollController.addListener(() {
       if( _scrollController.position.pixels ==
           _scrollController.position.maxScrollExtent) {
-        print("END OF SCROLL");
         WidgetsBinding.instance.addPostFrameCallback((_) {
           context.read<NewsProvider>().fetchMore();
         });
@@ -91,11 +90,8 @@ class _RefreshButton extends StatelessWidget {
 
     return IconButton(
       onPressed: isLoading
-          ? (){
-        print("IM LOADING");
-      } : () {
-        print("FECTHING CURENT");
-        context.read<NewsProvider>().fetchHeadlines(isRefresh: true);},
+          ? null : () =>
+        context.read<NewsProvider>().fetchHeadlines(isRefresh: true),
       icon: isLoading
           ? const SizedBox(
         width: 20,
