@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import '../configs/api_configs.dart';
 import '../models/article.dart';
@@ -42,7 +43,8 @@ class NewsService {
     int pageSize = AppConfig.articlesPerPage,
   }) async {
     final apiKey = AppConfig.apiKey;
-    if (apiKey.isEmpty || apiKey == apiKey /*' add your api key here as string'*/) {
+
+    if (apiKey.isEmpty) {
       throw const NewsApiException(
         'API key is not configured. Please add your NewsAPI key to the .env file.',
       );
@@ -54,11 +56,11 @@ class NewsService {
       'country': country,
       'pageSize': pageSize.toString(),
       'apiKey': apiKey,
-      "page":page
+      "page":page.toString()
     });
-
     try {
       final response = await _client.get(uri).timeout(AppConfig.requestTimeout);
+
 
       return _handleResponse(response);
     } on SocketException {
@@ -70,6 +72,7 @@ class NewsService {
     } on NewsApiException {
       rethrow;
     } catch (e) {
+      print("$e the error nature");
       if (e.toString().contains('TimeoutException')) {
         throw const NetworkException(
           'Request timed out. Please try again.',
@@ -82,7 +85,8 @@ class NewsService {
   List<Article> _handleResponse(http.Response response) {
     switch (response.statusCode) {
       case 200:
-        final json = jsonDecode(response.body) as Map<String, dynamic>;
+        print("WAS SUCCESSFUL");
+        final json = jsonDecode(response.body);
         final List articles = json['articles'];
 
         return articles.map((e) => Article.fromJson(e)).toList();

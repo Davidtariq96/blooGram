@@ -23,7 +23,7 @@ class NewsProvider extends ChangeNotifier {
   int page = 1;
   bool isFetchingMore = false;
   bool hasMore = true;
-  final int pageSize = 10;
+  final int pageSize = 20;
 
   /// Getters
 
@@ -43,7 +43,6 @@ class NewsProvider extends ChangeNotifier {
   /// Fetches top headlines for the currently selected country.
   Future<void> fetchHeadlines({bool isRefresh = false}) async {
     if (_status == NewsStatus.loading) return;
-
     _setLoading();
 
     try {
@@ -52,6 +51,7 @@ class NewsProvider extends ChangeNotifier {
       );
       _setSuccess(articles);
     } catch (e) {
+      print("$e mya error hrer");
       _setError(e.toString());
     }
   }
@@ -60,11 +60,14 @@ class NewsProvider extends ChangeNotifier {
     if (!hasMore || isFetchingMore) return;
 
     isFetchingMore = true;
+    page++;
     notifyListeners();
 
     try {
+      print("FETCH MORE");
       final newArticles = await repository.getHeadlines(country: _selectedCountry, page: page+1, pageSize: pageSize);
       if (newArticles.length < pageSize) {
+        print("MPAMKMAKMA");
         // Fewer results than requested means we've hit the end
         hasMore = false;
       }

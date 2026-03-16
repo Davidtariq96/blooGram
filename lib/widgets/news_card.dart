@@ -52,7 +52,7 @@ class _ArticleImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (article.urlToImage !=null) {
+    if (!article.hasImage ) {
       return _PlaceholderImage();
     }
 

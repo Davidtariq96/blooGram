@@ -5,6 +5,7 @@ class AppConfig {
   static const String baseUrl = "https://newsapi.org/v2";
   static String get apiKey => dotenv.env['NEWS_API_KEY'] ?? '';
 
+
   static const String topHeadlinesEndpoint = '/top-headlines';
 
   static const Duration requestTimeout = Duration(seconds: 60);

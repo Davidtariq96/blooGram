@@ -17,12 +17,25 @@ class NewsFeedScreen extends StatefulWidget {
 }
 
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
+
+  late ScrollController _scrollController;
   @override
   void initState() {
     super.initState();
-    // Fetch articles on first load without triggering a rebuild during build.
+    // Fetch articles on first load .
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<NewsProvider>().fetchHeadlines();
+    });
+    _scrollController = ScrollController();
+
+    _scrollController.addListener(() {
+      if( _scrollController.position.pixels ==
+          _scrollController.position.maxScrollExtent) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          context.read<NewsProvider>().fetchMore();
+        });
+
+      }
     });
   }
 
